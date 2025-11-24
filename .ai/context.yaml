@@ -1,0 +1,124 @@
+# Project Context - SUPAP Backend
+
+project:
+  name: "SUPAP Backend API"
+  type: "Backend API - Organization & LMS Platform"
+  framework: "Spring Boot 3.x"
+  language: "Java 21 LTS"
+  version: "1.0.0"
+  organization: "Sociedad Uruguaya de Psicoterapias Asistidas con Psicodélicos"
+
+description: "Backend API for SUPAP platform supporting organization website with events, services, team management, and future Aula Virtual (LMS) for professional training"
+
+business_domain:
+  current_features:
+    - "Organization website"
+    - "Events management (Conversatorios, Talleres, Seminarios, Conferencias)"
+    - "Services catalog"
+    - "Team & commissions management"
+    - "Newsletter subscriptions"
+    - "Contact messages"
+    - "Membership management"
+  future_features:
+    - "Aula Virtual (Learning Management System)"
+    - "Course delivery & enrollment"
+    - "Student progress tracking"
+    - "Assignments & assessments"
+    - "Certificates generation"
+    - "Payment processing (MercadoPago/Stripe)"
+
+tech_stack:
+  runtime: "Java 21 LTS"
+  framework: "Spring Boot 3.2.0"
+  build_tool: "Maven 3.8+"
+  database:
+    primary: "PostgreSQL 15+"
+    development: "H2 (optional)"
+  orm: "Spring Data JPA + Hibernate"
+  authentication: "Spring Security 6.x with JWT"
+  password_hashing: "BCrypt"
+  api_documentation: "Springdoc OpenAPI (Swagger UI)"
+  database_migrations: "Flyway"
+  testing:
+    - "JUnit 5"
+    - "Mockito"
+    - "Spring Boot Test"
+  utilities:
+    - "Lombok"
+    - "MapStruct"
+    - "Bean Validation (JSR-380)"
+  monitoring: "Spring Boot Actuator"
+  email: "SendGrid/AWS SES"
+  file_storage: "AWS S3/Cloudinary"
+  payments: "MercadoPago/Stripe"
+
+architecture:
+  pattern: "Layered Architecture"
+  layers:
+    - "Controller Layer (REST endpoints)"
+    - "Service Layer (Business logic)"
+    - "Repository Layer (Data access)"
+    - "Model Layer (Entities & DTOs)"
+    - "Security Layer (JWT, RBAC)"
+    - "Configuration Layer"
+  security:
+    authentication: "JWT (stateless)"
+    authorization: "Role-Based Access Control (RBAC)"
+    roles:
+      - "ROLE_USER"
+      - "ROLE_MEMBER"
+      - "ROLE_STUDENT"
+      - "ROLE_INSTRUCTOR"
+      - "ROLE_ADMIN"
+      - "ROLE_SUPER_ADMIN"
+  deployment: "Docker/Railway/DigitalOcean"
+
+database_schema:
+  core_entities:
+    - "users"
+    - "roles"
+    - "events"
+    - "event_speakers"
+    - "event_registrations"
+    - "services"
+    - "team_members"
+    - "team_commissions"
+    - "milestones"
+    - "partnerships"
+    - "newsletter_subscriptions"
+    - "contact_messages"
+  lms_entities:
+    - "courses"
+    - "course_modules"
+    - "lessons"
+    - "enrollments"
+    - "student_progress"
+    - "assignments"
+    - "submissions"
+    - "assessments"
+    - "assessment_attempts"
+    - "certificates"
+    - "payments"
+
+current_status:
+  phase: "Initial Setup & Configuration"
+  completion: 10
+  last_updated: "2025-11-24"
+
+priorities:
+  - "Phase 1: Core Backend Setup (User auth, JWT, database)"
+  - "Phase 2: Events Module"
+  - "Phase 3: Content Management (Services, Team, Newsletter)"
+  - "Phase 4: Aula Virtual - Courses (future)"
+  - "Phase 5: Assessments & Assignments (future)"
+  - "Phase 6: Payments Integration (future)"
+  - "Phase 7: Certificates (future)"
+
+api_base_url: "https://api.supap.uy/api/v1"
+
+ai_context:
+  documentation_server: "docs/"
+  standards_server: "standards/"
+  rules_file: "rules/java-spring-boot-rules.md"
+  questions_file: "rules/questions.md"
+  architecture_guide: "BACKEND_ARCHITECTURE_GUIDE.md"

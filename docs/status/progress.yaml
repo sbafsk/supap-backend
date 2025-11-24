@@ -1,0 +1,204 @@
+# SUPAP Backend Project Progress Tracker
+# This YAML file tracks overall project completion and status
+
+project:
+  name: "SUPAP Backend API"
+  organization: "Sociedad Uruguaya de Psicoterapias Asistidas con Psicodélicos"
+  version: "1.0.0-SNAPSHOT"
+  status: "Initial Setup & Configuration"
+  last_updated: "2025-11-24"
+
+overall_completion: 15
+
+phases:
+  - name: "Phase 0: Documentation & Configuration Setup"
+    completion: 90
+    status: "in_progress"
+    items:
+      - task: "Create directory structure"
+        status: "done"
+      - task: "Setup AI configuration (.ai/context.yaml)"
+        status: "done"
+      - task: "Update pom.xml with SUPAP dependencies"
+        status: "done"
+      - task: "Configure application.yml files"
+        status: "done"
+      - task: "Create documentation templates"
+        status: "done"
+      - task: "Define SUPAP-specific standards"
+        status: "in_progress"
+      - task: "Update README and overview"
+        status: "done"
+
+  - name: "Phase 1: Core Backend Setup (Weeks 1-2)"
+    completion: 5
+    status: "not_started"
+    items:
+      - task: "Initialize Spring Boot project structure"
+        status: "pending"
+      - task: "Create SupapApplication.java main class"
+        status: "pending"
+      - task: "Setup PostgreSQL connection"
+        status: "pending"
+      - task: "Configure Flyway migrations"
+        status: "pending"
+      - task: "Implement User entity"
+        status: "pending"
+      - task: "Implement Role entity"
+        status: "pending"
+      - task: "Create UserRepository and RoleRepository"
+        status: "pending"
+      - task: "Implement JWT authentication"
+        status: "pending"
+      - task: "Configure Spring Security"
+        status: "pending"
+      - task: "Create AuthController (login, register)"
+        status: "pending"
+      - task: "Implement UserService with CRUD operations"
+        status: "pending"
+
+  - name: "Phase 2: Events Module (Week 3)"
+    completion: 0
+    status: "not_started"
+    items:
+      - task: "Create Event entity"
+        status: "pending"
+      - task: "Create EventSpeaker entity"
+        status: "pending"
+      - task: "Create EventRegistration entity"
+        status: "pending"
+      - task: "Implement EventRepository"
+        status: "pending"
+      - task: "Build EventService with business logic"
+        status: "pending"
+      - task: "Create EventController REST endpoints"
+        status: "pending"
+      - task: "Implement event registration functionality"
+        status: "pending"
+      - task: "Setup email notifications for registrations"
+        status: "pending"
+      - task: "Add event capacity tracking"
+        status: "pending"
+
+  - name: "Phase 3: Content Management (Week 4)"
+    completion: 0
+    status: "not_started"
+    items:
+      - task: "Create Service entity and CRUD"
+        status: "pending"
+      - task: "Create TeamMember and TeamCommission entities"
+        status: "pending"
+      - task: "Implement Team CRUD endpoints"
+        status: "pending"
+      - task: "Create Milestone and Partnership entities"
+        status: "pending"
+      - task: "Implement NewsletterSubscription functionality"
+        status: "pending"
+      - task: "Create ContactMessage entity and endpoint"
+        status: "pending"
+
+  - name: "Phase 4: Aula Virtual - Courses (Weeks 5-6) - FUTURE"
+    completion: 0
+    status: "planned"
+    items:
+      - task: "Create Course entity"
+        status: "planned"
+      - task: "Create CourseModule entity"
+        status: "planned"
+      - task: "Create Lesson entity"
+        status: "planned"
+      - task: "Implement course CRUD endpoints"
+        status: "planned"
+      - task: "Create Enrollment system"
+        status: "planned"
+      - task: "Implement student progress tracking"
+        status: "planned"
+
+  - name: "Phase 5: Assessments & Assignments (Week 7) - FUTURE"
+    completion: 0
+    status: "planned"
+    items:
+      - task: "Create Assignment entity and submission"
+        status: "planned"
+      - task: "Implement Assessment/Quiz entity"
+        status: "planned"
+      - task: "Build grading system"
+        status: "planned"
+      - task: "Setup file upload for assignments (AWS S3)"
+        status: "planned"
+
+  - name: "Phase 6: Payments Integration (Week 8) - FUTURE"
+    completion: 0
+    status: "planned"
+    items:
+      - task: "Create Payment entity"
+        status: "planned"
+      - task: "Integrate MercadoPago"
+        status: "planned"
+      - task: "Implement payment webhooks"
+        status: "planned"
+      - task: "Generate receipts"
+        status: "planned"
+
+  - name: "Phase 7: Certificates (Week 9) - FUTURE"
+    completion: 0
+    status: "planned"
+    items:
+      - task: "Implement certificate generation"
+        status: "planned"
+      - task: "Create PDF certificate template"
+        status: "planned"
+      - task: "Build certificate verification endpoint"
+        status: "planned"
+      - task: "Setup email delivery"
+        status: "planned"
+
+  - name: "Phase 8: Testing & Documentation (Week 10)"
+    completion: 0
+    status: "not_started"
+    items:
+      - task: "Write unit tests (80%+ coverage)"
+        status: "pending"
+      - task: "Create integration tests"
+        status: "pending"
+      - task: "Generate API documentation (Swagger)"
+        status: "pending"
+      - task: "Performance testing"
+        status: "pending"
+
+  - name: "Phase 9: Production Deployment (Week 11)"
+    completion: 0
+    status: "not_started"
+    items:
+      - task: "Setup production database"
+        status: "pending"
+      - task: "Configure CI/CD pipeline"
+        status: "pending"
+      - task: "Deploy to production (Railway/DigitalOcean)"
+        status: "pending"
+      - task: "Configure monitoring (Actuator + Prometheus)"
+        status: "pending"
+      - task: "Setup automated backups"
+        status: "pending"
+
+current_focus:
+  - "Complete Phase 0: Configuration and documentation setup"
+  - "Update project standards for SUPAP requirements"
+  - "Prepare for Phase 1: Core backend implementation"
+  - "Design database schema with Flyway migrations"
+
+blockers: []
+
+next_steps:
+  - "Complete SUPAP-specific standards documentation"
+  - "Create Java package structure (uy.supap)"
+  - "Implement User and Role entities"
+  - "Configure Spring Security with JWT"
+  - "Create initial Flyway migration scripts"
+  - "Setup development database (PostgreSQL or H2)"
+
+notes:
+  - "Configuration files updated for SUPAP requirements"
+  - "All dependencies added to pom.xml"
+  - "Ready to start Phase 1 implementation"
+  - "Future phases (4-7) are for Aula Virtual LMS features"

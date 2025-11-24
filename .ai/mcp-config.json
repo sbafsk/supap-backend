@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "documentation": {
+      "command": "mcp-server-filesystem",
+      "args": ["--path", "./docs"],
+      "description": "Access to project documentation"
+    },
+    "standards": {
+      "command": "mcp-server-filesystem",
+      "args": ["--path", "./standards"],
+      "description": "Access to coding standards and patterns"
+    },
+    "rules": {
+      "command": "mcp-server-filesystem",
+      "args": ["--path", "./rules"],
+      "description": "Access to Java Spring Boot specific rules"
+    }
+  }
+}
