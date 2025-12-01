@@ -7,7 +7,6 @@ import org.springframework.transaction.annotation.Transactional;
 import uy.supap.exception.ResourceNotFoundException;
 import uy.supap.model.dto.request.ServiceRequest;
 import uy.supap.model.dto.response.ServiceResponse;
-import uy.supap.model.entity.Service;
 import uy.supap.repository.ServiceRepository;
 
 import java.util.List;
@@ -34,7 +33,7 @@ public class ServiceService {
     @Transactional(readOnly = true)
     public ServiceResponse getServiceById(Long id) {
         log.debug("Fetching service by id: {}", id);
-        Service service = serviceRepository.findById(id)
+        uy.supap.model.entity.Service service = serviceRepository.findById(id)
                 .orElseThrow(() -> {
                     log.warn("Service not found: {}", id);
                     return new ResourceNotFoundException("Service not found with id: " + id);
@@ -45,7 +44,7 @@ public class ServiceService {
     @Transactional
     public ServiceResponse createService(ServiceRequest request) {
         log.info("Creating new service: {}", request.getTitle());
-        Service service = Service.builder()
+        uy.supap.model.entity.Service service = uy.supap.model.entity.Service.builder()
                 .title(request.getTitle())
                 .description(request.getDescription())
                 .iconName(request.getIconName())
@@ -53,7 +52,7 @@ public class ServiceService {
                 .order(request.getOrder() != null ? request.getOrder() : 0)
                 .active(request.getActive() != null ? request.getActive() : true)
                 .build();
-        Service savedService = serviceRepository.save(service);
+        uy.supap.model.entity.Service savedService = serviceRepository.save(service);
         log.info("Service created successfully with id: {}", savedService.getId());
         return ServiceResponse.fromEntity(savedService);
     }
@@ -61,7 +60,7 @@ public class ServiceService {
     @Transactional
     public ServiceResponse updateService(Long id, ServiceRequest request) {
         log.info("Updating service: {}", id);
-        Service service = serviceRepository.findById(id)
+        uy.supap.model.entity.Service service = serviceRepository.findById(id)
                 .orElseThrow(() -> {
                     log.warn("Service not found for update: {}", id);
                     return new ResourceNotFoundException("Service not found with id: " + id);
@@ -76,7 +75,7 @@ public class ServiceService {
         if (request.getActive() != null) {
             service.setActive(request.getActive());
         }
-        Service updatedService = serviceRepository.save(service);
+        uy.supap.model.entity.Service updatedService = serviceRepository.save(service);
         log.info("Service updated successfully: {}", id);
         return ServiceResponse.fromEntity(updatedService);
     }
