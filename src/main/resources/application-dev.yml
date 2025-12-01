@@ -3,17 +3,17 @@
 
 spring:
   datasource:
-    # Option 1: Use H2 in-memory database for quick local development
-    url: jdbc:h2:mem:supap_dev
-    driver-class-name: org.h2.Driver
-    username: sa
-    password:
+    # Option 1: Use H2 in-memory database for quick local development (Flyway disabled)
+    # url: jdbc:h2:mem:supap_dev
+    # driver-class-name: org.h2.Driver
+    # username: sa
+    # password:
 
-    # Option 2: Use PostgreSQL for development (comment out H2 and uncomment below)
-    # url: jdbc:postgresql://localhost:5432/supap_db
-    # driver-class-name: org.postgresql.Driver
-    # username: ${DB_USERNAME:supap_user}
-    # password: ${DB_PASSWORD:supap_dev_pass}
+    # Option 2: Use PostgreSQL for development (recommended - Flyway enabled)
+    url: jdbc:postgresql://localhost:5432/supap_db
+    driver-class-name: org.postgresql.Driver
+    username: ${DB_USERNAME:supap_user}
+    password: ${DB_PASSWORD:supap_dev_pass}
 
   h2:
     console:
@@ -23,17 +23,19 @@ spring:
         web-allow-others: false
 
   jpa:
-    database-platform: org.hibernate.dialect.H2Dialect
-    show-sql: true
+    # For H2 (if using H2, uncomment below and comment PostgreSQL section)
+    # database-platform: org.hibernate.dialect.H2Dialect
+    # For PostgreSQL (recommended)
     properties:
       hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
         format_sql: true
         show_sql: true
     hibernate:
-      ddl-auto: create-drop # For H2 development only
+      ddl-auto: validate # Use Flyway for schema management
 
   flyway:
-    enabled: false # Disable for H2, enable for PostgreSQL
+    enabled: true # Enable Flyway migrations
 
 # JWT Configuration (Development - use weak secret for testing)
 jwt:

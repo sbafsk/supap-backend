@@ -1,0 +1,72 @@
+# SUPAP Development Profile Configuration
+# This configuration is used when running with --spring.profiles.active=dev
+
+spring:
+  datasource:
+    # Option 1: Use H2 in-memory database for quick local development (Flyway disabled)
+    # url: jdbc:h2:mem:supap_dev
+    # driver-class-name: org.h2.Driver
+    # username: sa
+    # password:
+
+    # Option 2: Use PostgreSQL for development (recommended - Flyway enabled)
+    url: jdbc:postgresql://localhost:5432/supap_db
+    driver-class-name: org.postgresql.Driver
+    username: ${DB_USERNAME:supap_user}
+    password: ${DB_PASSWORD:supap_dev_pass}
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      settings:
+        web-allow-others: false
+
+  jpa:
+    # For H2 (if using H2, uncomment below and comment PostgreSQL section)
+    # database-platform: org.hibernate.dialect.H2Dialect
+    # For PostgreSQL (recommended)
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        show_sql: true
+    hibernate:
+      ddl-auto: validate # Use Flyway for schema management
+
+  flyway:
+    enabled: true # Enable Flyway migrations
+
+# JWT Configuration (Development - use weak secret for testing)
+jwt:
+  secret: dev-secret-key-for-testing-only-change-in-production-12345678
+  expiration: 86400000 # 24 hours for development
+
+# Logging Configuration (Development)
+logging:
+  level:
+    root: INFO
+    uy.supap: DEBUG
+    org.springframework.web: DEBUG
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+
+# Springdoc OpenAPI (Development)
+springdoc:
+  swagger-ui:
+    enabled: true
+  api-docs:
+    enabled: true
+
+# Actuator (Development - expose all endpoints)
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
